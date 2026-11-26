@@ -136,6 +136,7 @@ app.delete("/carrinho/:id", (req, res) => {
     const {id} = req.params;
     const index = carrinho.findIndex(item => item.id == id);
     carrinho.splice(index, 1);
+    console.log(carrinho)
     return res.json({message: "Produto removido"})
 })
 
@@ -143,7 +144,10 @@ app.put("/carrinho/:id", (req, res) => {
     const {id} = req.params;
     const dados = req.body
     const produto = carrinho.find(item => item.id == id);
-    carrinho[produto] = dados
+    carrinho[produto] = {
+        ...carrinho[index],
+        ...dados
+    }
     return res.json({message: "Produto alterado"})
 })
 
